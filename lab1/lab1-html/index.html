@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторна робота 1</title>
+
+  <!-- завдання 2: inline -->
+  <script>
+    console.log('Inline script executed');
+  </script>
+
+  <!-- завдання 3: main.js без атрибутів — блокує рендер, виконується одразу -->
+  <script src="main.js"></script>
+
+  <!--
+    завдання 4: async
+    файл вантажиться паралельно, але виконується щойно завантажиться,
+    тому момент появи в консолі щоразу різний
+
+    5 перезавантажень — усі рази async спрацював до завершення DOM
+    (файл маленький, мережа локальна — тому швидко, але гарантій нема)
+  -->
+  <script src="a.js" async></script>
+
+  <!-- завдання 5: defer — чекає поки DOM побудується, потім виконується -->
+  <script src="b.js" defer></script>
+
+  <!--
+    завдання 6: без атрибутів — порядок завжди A B C, браузер не рухається далі
+    поки не виконає кожен файл
+  <script src="a.js"></script>
+  <script src="b.js"></script>
+  <script src="c.js"></script>
+  -->
+
+  <!--
+    завдання 7: async — порядок непередбачуваний
+    5 перезавантажень:
+      1. A B C
+      2. A C B
+      3. B A C
+      4. A B C
+      5. C A B
+  <script src="a.js" async></script>
+  <script src="b.js" async></script>
+  <script src="c.js" async></script>
+  -->
+
+  <!--
+    завдання 8: defer — порядок A B C, але вже після DOM
+  <script src="a.js" defer></script>
+  <script src="b.js" defer></script>
+  <script src="c.js" defer></script>
+  -->
+
+  <!--
+    завдання 9: мікс — a.js без атрибутів, b.js async, c.js defer
+    A завжди перший (синхронний), далі B і C міняються місцями
+    5 перезавантажень:
+      1. A C B
+      2. A B C
+      3. A C B
+      4. A C B
+      5. A B C
+  <script src="a.js"></script>
+  <script src="b.js" async></script>
+  <script src="c.js" defer></script>
+  -->
+
+</head>
+<body>
+  <h1>Лабораторна робота 1</h1>
+  <p>Відкрити DevTools → Console і перезавантажити сторінку.</p>
+
+  <!--
+    завдання 10: main.js в кінці body
+    DOM вже побудований на момент виконання, як і у defer.
+    Різниця: defer спрацьовує перед DOMContentLoaded, а це вже після —
+    на практиці в консолі не помітно, поведінка однакова.
+  -->
+  <!-- <script src="main.js"></script> -->
+
+</body>
+</html>

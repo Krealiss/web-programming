@@ -1,0 +1,224 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: sans-serif;
+}
+
+#main {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* header */
+header {
+  height: 100px;
+  background: #2c3e50;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px;
+  flex-shrink: 0;
+}
+
+header button {
+  color: white;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 7px 14px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: background 0.15s;
+}
+
+header button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* main section */
+main {
+  height: 500px;
+  display: flex;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+#leftPanel {
+  width: 33%;
+  background: #ecf0f1;
+  padding: 16px;
+  overflow-y: auto;
+  border-right: 1px solid #d5d8dc;
+}
+
+#content {
+  width: 34%;
+  background: #fff;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+#rightPanel {
+  width: 33%;
+  background: #eaf4fb;
+  padding: 16px;
+  overflow-y: auto;
+  border-left: 1px solid #d5d8dc;
+}
+
+/* footer */
+footer {
+  height: 100px;
+  background: #34495e;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  padding: 0 24px;
+  flex-shrink: 0;
+}
+
+footer div {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* loader — з w3schools.com/howto/howto_css_loader.asp */
+.loader {
+  border: 8px solid #f3f3f3;
+  border-top: 8px solid #3498db;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  margin: 30px auto;
+}
+
+@keyframes spin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* content panel */
+#contentTitle {
+  font-size: 20px;
+  margin-bottom: 12px;
+  min-height: 28px;
+}
+
+#noUsersText {
+  color: #7f8c8d;
+  margin-top: 8px;
+}
+
+#getUsersBtn {
+  display: block;
+  margin-top: 10px;
+  padding: 8px 18px;
+  background: #3498db;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+#getUsersBtn:hover  { background: #2980b9; }
+#getUsersBtn:disabled { background: #bdc3c7; cursor: default; }
+
+/* таблиця */
+#userTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+#userTable th,
+#userTable td {
+  border: 1px solid #ddd;
+  padding: 6px 10px;
+  text-align: left;
+}
+
+#userTable thead th {
+  background: #f5f5f5;
+}
+
+#userTable tbody tr:hover {
+  background: #fafafa;
+}
+
+/* клік по заголовку — сортування */
+.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.sortable:hover {
+  background: #e8e8e8;
+}
+
+/* пошук — підсвічування рядків */
+.highlight {
+  background: #fff3cd !important;
+}
+
+/* left panel — пошук */
+#leftPanel input[type="text"] {
+  width: 100%;
+  padding: 7px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+#leftPanel .search-btn {
+  width: 100%;
+  padding: 7px;
+  cursor: pointer;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  background: #fff;
+  font-size: 14px;
+}
+
+#leftPanel .search-btn:hover {
+  background: #f0f0f0;
+}
+
+/* right panel */
+#scoreEl {
+  font-size: 15px;
+  margin-bottom: 14px;
+  font-weight: bold;
+}
+
+#rightPanel label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* delete button у таблиці */
+.delete-btn {
+  padding: 3px 8px;
+  background: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.delete-btn:hover {
+  background: #c0392b;
+}

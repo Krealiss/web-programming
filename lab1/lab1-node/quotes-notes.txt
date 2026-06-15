@@ -1,0 +1,19 @@
+Команда:
+  node echo-args.js "hello world" "x y z"
+
+Результат у консолі:
+  ARG:hello world
+  ARG:x y z
+
+Висновок:
+  Аргументи, взяті у лапки, передаються в process.argv як єдиний рядок.
+  Тобто "hello world" — це ОДИН аргумент, а не два окремих слова.
+  Node.js (і оболонка) обробляють лапки ще до передачі в process.argv,
+  тому split(' ') всередині скрипту не потрібен — аргумент вже цілий.
+
+  Без лапок: node echo-args.js hello world
+    → ARG:hello
+    → ARG:world  (два окремі аргументи)
+
+  З лапками: node echo-args.js "hello world"
+    → ARG:hello world  (один аргумент із пробілом)
